@@ -91,7 +91,7 @@ function buildHistory(business) {
   return days;
 }
 
-const HISTORIES = Object.fromEntries(Object.entries(BUSINESSES).map(([key, business]) => [key, buildHistory(business)]));
+export const HISTORIES = Object.fromEntries(Object.entries(BUSINESSES).map(([key, business]) => [key, buildHistory(business)]));
 
 const sum = (rows, key) => rows.reduce((total, row) => total + row[key], 0);
 const WEEKDAYS = [1, 2, 3, 4, 5, 6, 0]; // Monday first
