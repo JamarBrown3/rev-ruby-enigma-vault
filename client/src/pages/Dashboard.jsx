@@ -3,6 +3,7 @@
 // three-sentence summary update together. All data is sample data from
 // src/data/sampleBusiness.js, so the page costs nothing per click.
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext.jsx";
 import ChartCard from "../components/charts/ChartCard.jsx";
 import LineChart from "../components/charts/LineChart.jsx";
@@ -14,6 +15,9 @@ import { BUSINESSES, businessView } from "../data/sampleBusiness.js";
 import { longDate, money, sayMoney } from "../components/charts/scale.js";
 import { Count, Money, SpokenSentence } from "../components/charts/Spoken.jsx";
 import usePageTitle from "../hooks/usePageTitle.js";
+
+// The R Shiny forecast app (its public link from Connect Cloud's Share button).
+const FORECAST_URL = "https://01a2234b-b136-0b8b-bcbc-2ba2021d9731.share.connect.posit.cloud/";
 
 const dayRange = (days) =>
   `${days[0].date.toLocaleDateString("en-US", { month: "short", day: "numeric" })} to ${days[days.length - 1].date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`;
@@ -174,6 +178,23 @@ export default function Dashboard() {
           />
         </ChartCard>
       </div>
+
+      <section className="forecast-link no-print" aria-labelledby="forecast-title">
+        <h2 id="forecast-title" className="forecast-link__title">
+          What happens next?
+        </h2>
+        <p>
+          The same three businesses, with a forecast of the next 7 or 14 days
+          and a test of how accurate it is. It's a separate app built in R, with
+          its own sign-in, the way a private client dashboard would be.
+        </p>
+        <p className="forecast-link__actions">
+          <a className="button button--primary" href={FORECAST_URL}>
+            Open the forecast dashboard
+          </a>
+          <Link to="/contact">Ask for a demo sign-in</Link>
+        </p>
+      </section>
 
       <p className="print-only print-footer">
         Printed from REV{user ? ` by ${user.username}` : ""}. Sample data only.
