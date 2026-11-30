@@ -1,0 +1,16 @@
+# REV: rules for search engines and AI search crawlers.
+# Public pages are open. Account, admin and API addresses aren't worth
+# indexing (they need a login or return data, not pages).
+# This is a polite request, not security: the server still protects these.
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /login
+Disallow: /profile
+Disallow: /posts/new
+Disallow: /posts/*/edit
+Disallow: /dev/
+
+Sitemap: https://rubyenigmavault.com/sitemap.xml
