@@ -1,30 +1,46 @@
 # Milestone 5 — Deployment and Release Review
 
 Project: REV — The Ruby Enigma Vault  
-Status: Release checklist, not a statement that deployment is complete.  
-Last updated: November 15, 2026. The prototype is complete and runs locally; deployment is planned for November 16–22. Items marked *(local)* were verified on Jah's computer, not on a live site.
+Status: Deployed. REV is live at https://rubyenigmavault.com (since November 18, 2026). The release review is on December 2, 2026.  
+Last updated: November 30, 2026. Items marked *(local)* were verified on Jah's computer; items marked *(live)* were checked on the deployed site.
 
 ## Release Checklist
 
-- [ ] Deploy the React frontend and Express backend, with MongoDB Atlas configured for the application.
+- [x] Deploy the React frontend and Express backend, with MongoDB Atlas configured for the application. *(live, Nov 18: one Render service, Atlas open only to Render's outbound IPs)*
 - [x] Deploy and connect the Python service if analytics are included in this release. *(Not included: Python analytics are deferred, so there is nothing to deploy.)*
-- [ ] Verify production configuration, allowed origins, HTTPS, session cookies, and restricted database access.
+- [x] Verify production configuration, allowed origins, HTTPS, session cookies, and restricted database access. *(live, Nov 30: HTTPS with `www` and `http://` redirecting; session cookie is `Secure`, `HttpOnly`, `SameSite=Strict`; security headers present; Atlas limited to Render's IP ranges)*
 - [x] Keep credentials and environment files out of version control and demo recordings. *(`.env` and `node_modules` confirmed ignored by Git, Nov 3.)*
-- [ ] Add the working public URL and setup instructions to the [README](../../README.md).
-- [ ] Verify direct navigation and refresh on frontend routes.
-- [ ] Test the public experience, member workflows, and private administrator experience on the deployed app.
+- [x] Add the working public URL and setup instructions to the [README](../../README.md). *(Nov 30)*
+- [x] Verify direct navigation and refresh on frontend routes. *(live, Nov 30: `/games`, `/about`, `/privacy` load directly; unknown `/api` addresses still return a JSON 404)*
+- [ ] Test the public experience, member workflows, and private administrator experience on the deployed app. *(Public pages: done in the [Nov 18 production QA](../../qa-reports/2026/11-november/week-of-2026-11-16/REV-production-QA-2026-11-18.md). Still to do on the live site: a member account (post, comment, vote) and the admin sign-in with the 6-digit code.)*
 - [ ] Update issue statuses and document unresolved limitations.
 - [ ] Mark only implemented and verified features as complete below.
 - [ ] Record a complete demo and add its link to the README.
 - [ ] Complete the reflection.
 
-Planned hosting (updated Nov 13): **one Render free web service** where Express serves the built React app from `server/public`, with a fallback so routes like `/privacy` load on refresh. Data stays on MongoDB Atlas M0. One service means one site, so the `sameSite: strict` session cookie works without forwarding. This replaces the Nov 4 plan of Netlify plus Render. Confirm current service limits at deployment rather than assuming permanent free hosting.
+Hosting (deployed Nov 18): **one Render free web service** (Oregon) where Express serves the built React app from `client/dist`, with a fallback so routes like `/privacy` load on refresh. Data stays on MongoDB Atlas M0. One service means one site, so the `sameSite: strict` session cookie works without forwarding. This replaced the Nov 4 plan of Netlify plus Render. Every push to `main` redeploys automatically.
 
-Domain: `rubyenigmavault.com`, registered on Cloudflare on Nov 14, 2026 (renews Nov 14, 2027). DNS records will point to Render on deploy day.
+- Build command: `cd client && npm ci --include=dev && npm run build && cd ../server && npm ci`. `--include=dev` is needed because `NODE_ENV=production` would otherwise skip Vite.
+- Start command: `cd server && npm start`. Health check: `/api/health`.
+- Built files under `/assets/` are cached for a year (their names change on every build); `index.html` is never cached, so visitors always get the newest version.
+- The security policy allows images from other `https:` sites, because game covers are linked from the publishers' sites.
 
-Production settings go only in Render's dashboard, never in Git: `NODE_ENV=production`, `MONGODB_URI`, `MONGODB_DB_NAME`, `SESSION_SECRET` (required), `ADMIN_MFA_KEY`, `CLIENT_ORIGIN=https://rubyenigmavault.com`, and `TRUST_PROXY_HOPS` (the server refuses to start in production without it). Use `1` on Render, or `2` if Cloudflare's proxy (orange cloud) is turned on. Never set it higher than the real number of proxies, or visitors could fake their IP address and get around rate limits.
+Domain: `rubyenigmavault.com`, registered on Cloudflare on Nov 14, 2026 (renews Nov 14, 2027). DNS has two CNAME records, `@` and `www`, both pointing to the Render service with the proxy off (grey cloud). Render issued the HTTPS certificate and redirects `www` to the main address.
+
+Production settings go only in Render's dashboard, never in Git: `NODE_ENV=production`, `MONGODB_URI`, `MONGODB_DB_NAME`, `SESSION_SECRET` (required), `ADMIN_MFA_KEY`, `CLIENT_ORIGIN=https://rubyenigmavault.com`, and `TRUST_PROXY_HOPS` (the server refuses to start in production without it). Use `1` on Render (current setting), or `2` if Cloudflare's proxy (orange cloud) is ever turned on (then also set Cloudflare SSL to Full (strict)). Never set it higher than the real number of proxies, or visitors could fake their IP address and get around rate limits.
 
 Render's free server sleeps after about 15 minutes, so open the site a few minutes before any demo to wake it up.
+
+## Changes from November 16–30
+
+- **Nov 17, Rubies:** every ruby on the site (logo, ratings, post cards, About skills) now uses the faceted `ruby_gem.png` texture inside a gem- or diamond-shaped CSS mask, with a light glint on hover. The lettered gems are gone; only the browser-tab favicon keeps its letter. One shared component: `client/src/components/Ruby.jsx`.
+- **Nov 17, Printing:** printing the dashboard no longer restarts the character reels. Print hides them with `visibility: hidden` instead of `display: none`, which would have restarted their animations.
+- **Nov 18, Deploy:** Express serves the built React app (see Hosting above), with 7 new server tests (`server/test/client-site.test.js`).
+- **Nov 18, Security update:** Mongoose 9.12.2; `npm audit` reports 0 vulnerabilities.
+- **Nov 18, About photos:** the photo shine can no longer get stuck on iPhones. The shine layer stays still and only its gradient slides, so Safari has nothing to clip. *(Not yet checked on a real iPhone.)*
+- **Nov 19 and 28, R forecast:** the 60-day sample history was exported for the separate R Shiny forecast dashboard, and `/dashboard` links to it.
+- **Nov 30, Search engines:** `robots.txt` and `sitemap.xml` added. Making the public pages readable to crawlers that don't run JavaScript is planned for v2.
+- **Nov 30, QA PROD-01:** chart cards use `overflow-x: clip`, so a chart tooltip can no longer make the dashboard page scroll sideways on phones.
 
 ## Feature Verification
 

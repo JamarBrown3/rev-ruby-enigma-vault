@@ -2,7 +2,7 @@
 
 Planning, progress, and security records for REV (The Ruby Enigma Vault). For setup and the feature overview, start with the main [README](../README.md).
 
-Status on November 15, 2026: the prototype is complete and runs locally. Deployment to Render with the domain `rubyenigmavault.com` is planned for November 16–22, ahead of the November 30 review.
+Status on November 30, 2026: REV is live at [rubyenigmavault.com](https://rubyenigmavault.com), hosted on Render since November 18. The prototype review is on December 2, 2026.
 
 ## Milestones
 

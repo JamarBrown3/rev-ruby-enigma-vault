@@ -103,22 +103,27 @@ commercial use), installed with npm. The placeholder character art in
 
 ## Sample vs live
 
-- **Live from the API**: posts, games, sign-in, register, log out, admin game editing,
-  and the "Newest posts" table on the admin dashboard.
+- **Live from the API**: posts, comments, likes and dislikes, games, sign-in, register,
+  log out, admin game editing, and the "Newest posts" table on the admin dashboard.
 - **Sample** (`src/data/sampleBusiness.js`, `src/data/sampleCommunity.js`): both dashboards'
   numbers, charts and AI summaries. The summaries were written to match the sample numbers;
   if you change the generators, rewrite them.
 
 ## Waiting on backend routes
 
-- Comments and like/dislike (the post page shows a placeholder).
 - Admin stats (`GET /api/admin/stats`) to replace the admin dashboard's sample numbers.
 - Admin delete of any member's post, and banning users.
 - Live AI summaries through `/api/demo` with the AI budget service.
 
-## Deploying later (Netlify + Render)
+## Deployed (Render)
 
-The session cookie is `sameSite: strict`, so the browser must see the site and the API
-as one site. On Netlify, add a `public/_redirects` file that proxies `/api/*` to the
-Render URL and sends every other path to `index.html` (so `/games` works on refresh).
-Set `CLIENT_ORIGIN` on Render to the Netlify address.
+Live at https://rubyenigmavault.com since November 18, 2026. There is no separate
+frontend host: Render runs `npm run build` here, and Express (`server/app.js`) serves
+`client/dist` along with the API. Any address that isn't a file or `/api` gets
+`index.html`, so `/games` works on refresh. One site means the `sameSite: strict` session
+cookie just works, with no proxy or `_redirects` file. (This replaced the old Netlify plan.)
+
+- Files in `public/` (images, `robots.txt`, `sitemap.xml`) are copied into `dist/` as they are.
+  Add a `<url>` to `sitemap.xml` when you add a public page.
+- Every push to `main` redeploys in about 2–3 minutes. See the main README's
+  "Deployment status" for the build command and settings.

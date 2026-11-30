@@ -11,7 +11,7 @@ REV is a gaming community and a portfolio for my work in web development and dat
 | **Home** (`/`) | Browse, search, and filter community posts. The featured carousel and original REV character reels have pause controls. |
 | **Games** (`/games`) | Browse the library and open a game's page for its details and reviews. |
 | **Posts** (`/posts/:id`) | Read discussions, reviews, and comments. Members can publish posts, leave comments, and cast one like or dislike per post. Authors can edit or delete their own posts and comments. |
-| **Sample dashboard** (`/dashboard`) | Switch between sample businesses and 7- or 30-day reports. Explore trends in Recharts, switch to tables, or use the browser's print dialog to save a PDF. |
+| **Sample dashboard** (`/dashboard`) | Switch between sample businesses and 7- or 30-day reports. Explore trends in Recharts, switch to tables, or use the browser's print dialog to save a PDF. A link opens a separate R Shiny forecast dashboard built on the same sample data. |
 | **About, Services, Contact, and Privacy** | See my projects and what I build, book a call or send a project inquiry through Google, and read how REV handles data. |
 | **Admin dashboard** (`/admin/dashboard`) | Sign in as the owner to view the community dashboard and manage games. The newest-posts list comes from the API. Chart totals and summaries use sample data. |
 
@@ -74,11 +74,24 @@ REV includes light and dark themes, visible keyboard focus, reduced-motion suppo
 - [Comments and the home carousel](qa-reports/2026/11-november/week-of-2026-11-09/REV-comments-QA-2026-11-11.md)
 - [Recharts, dashboard layout, and printing](qa-reports/2026/11-november/week-of-2026-11-09/REV-recharts-QA-2026-11-12.md)
 - [Contact and Privacy](qa-reports/2026/11-november/week-of-2026-11-09/REV-contact-privacy-QA-2026-11-13.md)
+- [Production site](qa-reports/2026/11-november/week-of-2026-11-16/REV-production-QA-2026-11-18.md)
 
 On November 14, 2026, a manual test with two demo member accounts published one discussion each and commented on an existing review. A signed-out reload confirmed all four entries were saved with the correct authors.
 
 ## Deployment status
 
-REV runs locally. Hosting is the next milestone: one Render web service where Express serves the built React app, MongoDB Atlas, and the custom domain `rubyenigmavault.com`. Secrets live only in Render's environment settings, never in the repository. Production also needs `NODE_ENV=production`, `CLIENT_ORIGIN` set to the site's HTTPS address, and `TRUST_PROXY_HOPS`; the server refuses to start without a strong `SESSION_SECRET` or `TRUST_PROXY_HOPS`. See [Milestone 5](docs/milestones/milestone5.md) for the full plan.
+REV is live at [rubyenigmavault.com](https://rubyenigmavault.com) (deployed November 18, 2026).
 
-During deployment, verify that the public frontend can reach the API, session cookies work over HTTPS, and direct links such as `/games` and `/privacy` load when refreshed.
+| Piece | Setup |
+| --- | --- |
+| Hosting | One Render free web service (Oregon). Express serves the API and the built React app from `client/dist`, with a fallback so direct links like `/games` load on refresh. |
+| Build command | `cd client && npm ci --include=dev && npm run build && cd ../server && npm ci` (`--include=dev` is needed because `NODE_ENV=production` skips the build tools) |
+| Start command | `cd server && npm start`, with the health check at `/api/health` |
+| Database | MongoDB Atlas. Network Access allows only Render's outbound IP ranges. |
+| Domain | Registered on Cloudflare. DNS points `@` and `www` at Render with the proxy off (grey cloud). `www` and `http://` redirect to `https://rubyenigmavault.com`. |
+| Secrets | Only in Render's environment settings, never in the repository: `NODE_ENV=production`, `MONGODB_URI`, `MONGODB_DB_NAME`, `SESSION_SECRET`, `ADMIN_MFA_KEY`, `CLIENT_ORIGIN=https://rubyenigmavault.com`, `TRUST_PROXY_HOPS=1`. The server refuses to start in production without a strong `SESSION_SECRET`, `TRUST_PROXY_HOPS`, or an HTTPS `CLIENT_ORIGIN`. |
+| Search engines | `robots.txt` and `sitemap.xml` (in `client/public/`) list the public pages and keep account, admin, and API addresses out of search results. |
+
+Every push to `main` redeploys automatically in about 2–3 minutes. The free plan sleeps after about 15 minutes without visitors, so open the site a minute before a demo to wake it.
+
+Checked on the live site (November 30, 2026): HTTPS, the redirects, refresh on direct links, the security headers, and a session cookie that is `Secure`, `HttpOnly`, and `SameSite=Strict`. A [production QA pass](qa-reports/2026/11-november/week-of-2026-11-16/REV-production-QA-2026-11-18.md) on November 18 found one dashboard layout bug, fixed November 30. See [Milestone 5](docs/milestones/milestone5.md) for the release checklist.
