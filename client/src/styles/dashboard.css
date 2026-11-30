@@ -197,6 +197,12 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--surface);
+  /* QA PROD-01: after the window shrank, a hidden chart tooltip could stay
+     where the wide layout put it and stretch the page sideways (965px wide
+     on a 390px phone). clip cuts off anything sticking out left or right,
+     without adding a scrollbar. The card's padding leaves room for the
+     chart's 3px focus ring, so keyboard users still see it. */
+  overflow-x: clip;
 }
 
 .chart-card--wide {

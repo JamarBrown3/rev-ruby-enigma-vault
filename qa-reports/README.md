@@ -40,4 +40,4 @@ Reports are never edited after the fact; this table tracks what happened next. "
 | Recharts 5.4 | 30-day Daily sales card splits across two printed pages | Open: 30 rows are taller than one page |
 | Contact 4.3b | About "Code" links didn't announce a new tab | Fixed Nov 14 (`af23abe`) with a UI test |
 | VoiceOver (Jah, Nov 14) | `$3K` and `$1,956` read as small dollar amounts | Fixed Nov 14: screen readers hear amounts in words (`52d2646`, `fa130d0`, `9558281`) |
-| Production 5.4 (PROD-01) | Once, after resizing the dashboard from desktop to 390px, a hidden chart tooltip made the page 965px wide. Cleared on reload and didn't happen again in two retries | Open: needs a reliable way to reproduce before choosing a fix |
+| Production 5.4 (PROD-01) | Once, after resizing the dashboard from desktop to 390px, a hidden chart tooltip made the page 965px wide. Cleared on reload and didn't happen again in two retries | Fixed Nov 30: chart cards clip sideways overflow (`overflow-x: clip` in dashboard.css). Recreated the recorded state (tooltip at 902px): page width went from 965px to 390px. Focus ring and tooltips still show. Not re-tested by ChatGPT |
