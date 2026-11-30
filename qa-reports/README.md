@@ -17,7 +17,7 @@ Weeks start on Monday. The dated report records the tested version/state, result
 
 ## Reports
 
-All reports were written by ChatGPT as browser QA, with Jah reviewing. Every page tested had 0 WAVE errors and 0 contrast errors.
+All reports were written by ChatGPT as browser QA, with Jah reviewing. The Nov 10–13 reports had 0 WAVE errors and 0 contrast errors on every page tested. The Nov 18 production pass didn't run WAVE; it sampled contrast instead (all 4.5:1 or higher).
 
 | Date | Report | Result |
 | --- | --- | --- |
@@ -25,6 +25,7 @@ All reports were written by ChatGPT as browser QA, with Jah reviewing. Every pag
 | Nov 11, 2026 | [Comments and the home carousel](2026/11-november/week-of-2026-11-09/REV-comments-QA-2026-11-11.md) | 1 wording difference |
 | Nov 12, 2026 | [Recharts dashboards, layout, and printing](2026/11-november/week-of-2026-11-09/REV-recharts-QA-2026-11-12.md) | 2 print fails |
 | Nov 13, 2026 | [Contact and Privacy](2026/11-november/week-of-2026-11-09/REV-contact-privacy-QA-2026-11-13.md) | 1 fail |
+| Nov 18, 2026 | [Live site at rubyenigmavault.com, signed out](2026/11-november/week-of-2026-11-16/REV-production-QA-2026-11-18.md) | 28 pass, 1 intermittent fail |
 
 ## Follow-up on failed tests
 
@@ -39,3 +40,4 @@ Reports are never edited after the fact; this table tracks what happened next. "
 | Recharts 5.4 | 30-day Daily sales card splits across two printed pages | Open: 30 rows are taller than one page |
 | Contact 4.3b | About "Code" links didn't announce a new tab | Fixed Nov 14 (`af23abe`) with a UI test |
 | VoiceOver (Jah, Nov 14) | `$3K` and `$1,956` read as small dollar amounts | Fixed Nov 14: screen readers hear amounts in words (`52d2646`, `fa130d0`, `9558281`) |
+| Production 5.4 (PROD-01) | Once, after resizing the dashboard from desktop to 390px, a hidden chart tooltip made the page 965px wide. Cleared on reload and didn't happen again in two retries | Open: needs a reliable way to reproduce before choosing a fix |
