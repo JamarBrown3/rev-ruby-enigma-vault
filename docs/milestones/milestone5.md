@@ -1,8 +1,8 @@
 # Milestone 5 — Deployment and Release Review
 
 Project: REV — The Ruby Enigma Vault  
-Status: Deployed. REV is live at https://rubyenigmavault.com (since November 18, 2026). The release review is on December 2, 2026.  
-Last updated: November 30, 2026. Items marked *(local)* were verified on Jah's computer; items marked *(live)* were checked on the deployed site.
+Status: Deployed. REV is live at https://rubyenigmavault.com (since November 18, 2026). The December 2, 2026 review was a discussion, not a hands-on test; user testing with small-business owners comes next.  
+Last updated: December 2, 2026. Items marked *(local)* were verified on Jah's computer; items marked *(live)* were checked on the deployed site.
 
 ## Release Checklist
 

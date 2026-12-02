@@ -49,6 +49,6 @@ History lives in `qa-reports/` (with a follow-up table in its README) and `docs/
 ## Roadmap
 
 - **Deployed (Nov 18, 2026):** live at https://rubyenigmavault.com on one Render free web service (Express serves the built React app from `client/dist` with an SPA fallback), MongoDB Atlas M0 open only to Render's outbound IPs, Cloudflare DNS with the proxy off. Env vars live only in Render's dashboard. Every push to `main` redeploys. Details are in the README's "Deployment status".
-- **Deadline:** Dec 2, 2026 prototype review with a client (moved from Nov 30).
+- **Review (Dec 2, 2026):** the prototype review was a conversation, not a hands-on test. Next step: user testing with small-business owners through a small-business support group. Their feedback decides what's next for the dashboard.
 - **Bonus:** an R Shiny forecasting dashboard on shinyapps.io (`shinymanager` login) using the same sample data.
 - **v2 (2027):** Next.js, TypeScript, Postgres, Google/GitHub sign-in (Better Auth), a cookie consent banner, a live AI summary via n8n, and SEO. Notes are in `Documents/REV/REV v2/`.
